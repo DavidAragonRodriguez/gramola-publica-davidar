@@ -1,0 +1,27 @@
+<div class="main-layout">
+  
+  <div class="content-wrap">
+    
+    @if (router.url !== '/' && router.url !== '/music') {
+      <nav class="navbar">
+        <div class="logo">
+          <a routerLink="/" class="brand">
+            <span class="logo-icon">🎵</span> Inicio
+          </a>
+        </div>
+        
+        <div class="nav-links">
+          <a routerLink="/login" routerLinkActive="active" class="nav-link">Inicio de Sesión</a>
+          <a routerLink="/register" routerLinkActive="active" class="btn-cta">Registro</a>
+        </div>
+      </nav>
+    }
+
+    <router-outlet></router-outlet>
+  </div>
+
+  <footer class="global-footer">
+    <p>© 2026 David Aragón Rodríguez - Escuela Superior de Informática UCLM</p>
+  </footer>
+
+</div>

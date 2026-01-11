@@ -1,0 +1,37 @@
+<div class="glass-card music-card">
+    <div class="card-header">
+        <h3>Listas de Reproducción</h3>
+        <button class="refresh-btn" (click)="onRefresh()" title="Recargar">↻</button>
+    </div>
+    
+    <div class="list-container scrollable" style="max-height: 200px;">
+        <div class="list-row track-row" 
+             *ngFor="let pl of playlists" 
+             (click)="onSelect(pl)"
+             [class.playing-row]="currentContextUri === pl.uri">
+            
+            <div class="track-left">
+                <img *ngIf="pl.images && pl.images.length" [src]="pl.images[0].url" class="album-cover"/>
+                <div class="track-info">
+                    <span class="track-name" [class.playing]="currentContextUri === pl.uri">
+                        {{ pl.name }}
+                    </span>
+                    <span class="track-artist">{{ pl.tracks.total }} canciones</span>
+                </div>
+            </div>
+
+            <div *ngIf="currentContextUri === pl.uri" class="equalizer-bars">
+                <span></span><span></span><span></span>
+            </div>
+            
+            <div *ngIf="currentContextUri !== pl.uri" class="add-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" class="add-icon-svg">
+                    <path d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="empty-msg" *ngIf="playlists.length === 0 && !error">No hay playlists.</div>
+        <div class="error-msg" *ngIf="error">{{ error }}</div>
+    </div>
+</div>

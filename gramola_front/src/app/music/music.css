@@ -1,0 +1,162 @@
+/* src/app/music/music.css */
+
+/* =========================================
+   1. BARRA DE NAVEGACIÓN (Sticky Header)
+   ========================================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  
+  /* Efecto cristal esmerilado (Glassmorphism) */
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  
+  /* Se queda pegada arriba al hacer scroll */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo,
+.brand,
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: white;
+  gap: 8px;
+  cursor: default;
+  line-height: 1;
+}
+
+/* Icono blanqueado para que destaque sobre el fondo oscuro */
+.logo-icon {
+  font-size: 1.5rem;
+  margin-right: 5px;
+  filter: grayscale(100%) brightness(1000%);
+  display: flex;
+  align-items: center;
+}
+
+/* Botón de cerrar sesión discreto */
+.btn-logout-nav {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.btn-logout-nav:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: white;
+}
+
+/* =========================================
+   2. ESTRUCTURA PRINCIPAL (GRID LAYOUT)
+   ========================================= */
+.music-dashboard {
+  padding: 30px;
+  display: grid; /* Activamos CSS Grid */
+  
+  /* En lugar de "1fr 1.3fr", usamos "minmax(0, 1fr)...".
+     ¿Por qué? Porque por defecto, un Grid intenta hacerse tan ancho como su contenido.
+     Si una canción tiene un nombre muy largo, rompería la maquetación.
+     El '0' le dice al navegador: "Puedes encogerte hasta 0 píxeles si hace falta".
+     Esto permite que funcionen los puntos suspensivos (...) en los hijos. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); 
+  
+  gap: 30px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto; /* Centrado horizontal */
+}
+
+/* COLUMNA IZQUIERDA (Dispositivos + Playlists + Buscador) */
+.column-left {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* COLUMNA DERECHA (La Cola de Reproducción) */
+.column-right {
+  display: flex;
+  flex-direction: column;
+  
+  /* --- CÁLCULO DE ALTURA DE PANTALLA ---
+     100vh = Altura total de la ventana.
+     - 140px = Restamos el espacio aproximado de la cabecera y márgenes.
+     Esto fuerza a que la columna ocupe el resto de la pantalla y el scroll sea interno. */
+  height: calc(100vh - 140px);
+  min-height: 500px; 
+}
+
+/* =========================================
+   3. RESPONSIVE (MÓVIL)
+   ========================================= */
+@media (max-width: 768px) {
+  .music-dashboard {
+    /* En móviles, pasamos a una sola columna */
+    grid-template-columns: 1fr;
+  }
+  
+  .navbar {
+    padding: 10px 20px;
+  }
+
+  .column-right {
+    /* En móvil quitamos la altura fija para que el usuario haga scroll normal con el dedo */
+    height: auto !important; 
+  }
+}
+
+.music-card.full-height {
+  height: 100%; 
+}
+
+/* =========================================
+   4. ESTILOS INTERNOS (Detalles de la UI)
+   ========================================= */
+.now-playing-section {
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px dashed #eee;
+  flex-shrink: 0; /* Evita que esta sección se encoja */
+}
+
+.section-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: #888;
+  letter-spacing: 1px;
+  margin: 0 0 10px 0;
+  font-weight: 700;
+}
+
+/* El título "SONANDO AHORA" en verde Spotify */
+.now-playing-section .section-title {
+  color: #1DB954;
+}
+
+/* El contenedor que hace scroll dentro de la tarjeta de cola */
+.queue-content {
+    flex: 1; /* Ocupa todo el espacio sobrante */
+    overflow-y: auto; /* Activa la barra de desplazamiento vertical */
+    max-height: none !important;
+    min-height: 0; /* Necesario en Firefox para flex-scroll */
+    padding-right: 5px;
+}

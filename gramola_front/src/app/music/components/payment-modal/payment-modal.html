@@ -1,0 +1,33 @@
+<div class="modal-overlay" *ngIf="isOpen">
+    <div class="glass-card modal-content" style="max-width: 450px;">
+        <h3>Añadir a la Cola</h3>
+        <p>Vas a añadir: <strong>{{ track?.name }}</strong></p>
+        <p style="font-size: 0.9rem; color: #666;">Precio: <strong>{{ barPriceDisplay }}</strong></p>
+        
+        <div [style.display]="(!procesandoPago && !pagoExito) ? 'block' : 'none'" 
+             id="card-element-song" class="stripe-card-container">
+        </div>
+        
+        <p *ngIf="cardError" style="color: #ff6b6b; font-size: 0.9em;">{{ cardError }}</p>
+
+        <div *ngIf="procesandoPago" style="margin: 20px 0;">
+            <div class="equalizer-bars" style="justify-content: center;"><span></span><span></span><span></span></div>
+            <p>Procesando pago...</p>
+        </div>
+
+        <div *ngIf="pagoExito" style="margin: 20px 0; color: #2ecc71;">
+            <h3>¡Pago Correcto!</h3>
+            <p>Añadiendo canción a la cola...</p>
+        </div>
+
+        <div class="modal-actions" *ngIf="!procesandoPago && !pagoExito">
+            <button class="btn-cancel" (click)="closeModal()">Cancelar</button>
+            <button class="btn-confirm" 
+                    style="background: #1DB954;" 
+                    [disabled]="!cardValid"
+                    (click)="confirmPayment()">
+                Pagar y Añadir
+            </button>
+        </div>
+    </div>
+</div>

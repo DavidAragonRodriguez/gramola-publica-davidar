@@ -1,0 +1,38 @@
+# ========================
+# SISTEMA OPERATIVO & IDEs
+# ========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# ========================
+# FRONTEND (Angular/Node)
+# ========================
+# Dependencias gigantes (nunca subir)
+**/node_modules/
+
+# Carpetas de compilación y caché
+**/dist/
+**/.angular/
+**/tmp/
+**/out-tsc/
+
+# Logs de errores
+npm-debug.log
+yarn-error.log
+
+# ========================
+# BACKEND (Java/Spring)
+# ========================
+# Carpeta de compilación (nunca subir)
+**/target/
+
+# Archivos compilados y empaquetados
+**/*.class
+**/*.jar
+**/*.war
+
+# Archivos temporales de Java
+*.log

@@ -1,0 +1,40 @@
+<div class="app-container">
+  <div class="glass-card">
+    
+    <h2 *ngIf="!transactionDetails">¡Correo Confirmado!</h2>
+    <h2 *ngIf="transactionDetails">Suscripción</h2>
+    
+    <p style="text-align: center; margin-bottom: 20px; color: #333;">
+      Activa tu gramola por solo <strong>{{ precioEuros }}€</strong>
+    </p>
+
+    <button *ngIf="!transactionDetails && !pagado" 
+            (click)="prepay()" 
+            [disabled]="procesando">
+        <span *ngIf="!procesando">Iniciar Proceso de Pago</span>
+        <span *ngIf="procesando">Conectando...</span>
+    </button>
+
+    <div [style.display]="(transactionDetails && !pagado) ? 'block' : 'none'" style="margin-top: 20px;">
+        
+        <div id="card-element" style="background: #f7f7f7; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #eaeaea;">
+            </div>
+        
+        <p *ngIf="cardError" style="color: #ff6b6b; margin-top: 8px; font-size: 0.9em; text-align: center;">
+            {{ cardError }}
+        </p>
+        
+        <button (click)="pay()" 
+                [disabled]="!cardValid || procesando"
+                style="margin-top: 15px;">
+            <span *ngIf="!procesando">Pagar {{ precioEuros }}€</span>
+            <span *ngIf="procesando">Procesando pago...</span>
+        </button>
+    </div>
+
+    <div *ngIf="pagado" style="background: rgba(46, 204, 113, 0.2); border: 1px solid #2ecc71; padding: 15px; margin-top: 20px; border-radius: 10px; text-align: center;">
+        <h3 style="margin: 0 0 10px 0; color: #155724; font-size: 1.1rem;">¡Pago completado con éxito!</h3>
+        <p style="margin: 0; color: #155724;">Tu cuenta está activa. Redirigiendo...</p>
+    </div>
+  </div>
+</div>

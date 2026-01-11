@@ -1,0 +1,20 @@
+<div class="glass-card music-card">
+    <div class="card-header">
+        <h3>Dispositivos</h3>
+        <button class="refresh-btn" (click)="onRefresh()" title="Recargar">↻</button>
+    </div>
+    
+    <div class="list-container">
+        <div class="list-row" *ngFor="let device of devices">
+            <span class="device-info">
+                <span *ngIf="device.is_active" class="active-dot">●</span>
+                {{ device.name }} <small>({{ getDeviceTypeLabel(device.type) }})</small>
+            </span>
+            <span *ngIf="device.is_active" class="equalizer-bars"><span></span><span></span><span></span></span>
+        </div>
+        
+        <div class="empty-msg" *ngIf="devices.length === 0 && !error">No se detectan dispositivos.</div>
+    </div>
+    
+    <div class="error-msg" *ngIf="error">{{ error }}</div>
+</div>

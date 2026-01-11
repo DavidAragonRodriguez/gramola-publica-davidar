@@ -1,0 +1,8 @@
+.stripe-card-container {
+    background: #f7f7f7; 
+    padding: 15px; 
+    border-radius: 8px; 
+    margin: 15px 0; 
+    border: 1px solid #eaeaea; 
+    text-align: left;
+}

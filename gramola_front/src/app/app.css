@@ -1,0 +1,132 @@
+/* src/app/app.css */
+
+/* ==========================================================================
+   BARRA DE NAVEGACIÓN SUPERIOR
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    
+    /* EFECTO CRISTAL (Glassmorphism) */
+    background: rgba(0, 0, 0, 0.2); /* Fondo semitransparente oscuro */
+    backdrop-filter: blur(10px);     /* Difumina lo que pasa por detrás al hacer scroll */
+    
+    /* Pegajoso: Se queda fija arriba al hacer scroll */
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Siempre por encima del contenido */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* LOGO / ENLACE A INICIO */
+.brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white !important;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Segoe UI', sans-serif;
+    transition: opacity 0.3s;
+}
+
+.brand:hover {
+    opacity: 0.8;
+}
+
+.logo-icon {
+    font-size: 1.5rem;
+    margin-right: 5px;
+    /* Truco CSS: Convertimos cualquier emoji o icono a blanco puro */
+    filter: grayscale(100%) brightness(1000%);
+}
+
+/* CONTENEDOR DE ENLACES (DERECHA) */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px; /* Espacio generoso entre botones */
+}
+
+/* ENLACE ESTÁNDAR (Login) */
+.nav-link {
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7) !important; /* Blanco apagado */
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', sans-serif;
+    position: relative;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: white !important; /* Blanco brillante al pasar el ratón */
+}
+
+/* ANIMACIÓN DE SUBRAYADO */
+/* Crea una línea que crece de 0 a 100% de ancho al hacer hover */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: white;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* BOTÓN DESTACADO (Call to Action - Registro) */
+.btn-cta {
+    background-color: white;
+    color: black !important; /* Texto negro sobre fondo blanco */
+    padding: 10px 28px;
+    border-radius: 30px; /* Bordes totalmente redondeados (Pill shape) */
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: none;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.btn-cta:hover {
+    transform: scale(1.05); /* Efecto "pop" (crece un poco) */
+    background-color: #f2f2f2;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4); /* Resplandor */
+}
+
+.btn-cta:active {
+    transform: scale(0.95); /* Efecto de clic (se encoge) */
+}
+
+/* --- ADAPTACIÓN A MÓVILES --- */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 10px 20px; /* Reducimos márgenes */
+    }
+
+    .brand {
+        font-size: 1.1rem;
+    }
+
+    .nav-links {
+        gap: 10px; /* Juntamos más los botones */
+    }
+
+    .nav-link {
+        font-size: 0.9rem;
+    }
+
+    .btn-cta {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+}

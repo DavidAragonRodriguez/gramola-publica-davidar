@@ -1,0 +1,144 @@
+<nav class="navbar">
+  <div class="logo">
+    <span class="brand">
+      <span class="logo-icon">🎵</span> 
+      
+      <img *ngIf="currentUser?.signature" 
+           [src]="currentUser.signature" 
+           alt="Firma Propietario" 
+           style="height: 40px; background: white; border-radius: 5px; padding: 2px; margin-right: 10px; box-shadow: 0 0 5px rgba(255,255,255,0.5);">
+      
+      Gramola de {{ currentUser?.bar || 'David Aragón Rodríguez' }}
+    </span>
+  </div>
+  
+  <div class="nav-links">
+    <button class="btn-logout-nav" type="button" (click)="requestLogout()">
+       Cerrar Sesión
+    </button>
+  </div>
+</nav>
+
+<div class="music-dashboard">
+  
+  <div class="column-left">
+      
+      <app-search (trackSelected)="initiatePayment($event)"></app-search>
+
+      <app-devices 
+          [devices]="devices" 
+          [error]="deviceError" 
+          (refresh)="getDevices()">
+      </app-devices>
+
+      <app-playlists
+          [playlists]="playlists"
+          [currentContextUri]="currentContextUri"
+          [error]="playlistError"
+          (refresh)="getPlaylists()"
+          (playlistSelected)="playPlaylist($event)">
+      </app-playlists>
+
+  </div>
+
+  <div class="column-right">
+      <div class="glass-card music-card full-height">
+          <div class="card-header">
+              <h3>Cola de Reproducción</h3>
+              <button class="refresh-btn" (click)="getCurrentPlayList()" title="Recargar">↻</button>
+          </div>
+
+          <div class="queue-content scrollable">
+              
+              <div class="now-playing-section" *ngIf="currentTrack">
+                  <h4 class="section-title">Sonando ahora</h4>
+                  <div class="list-row playing-row">
+                      <div class="track-left">
+                          <img *ngIf="currentTrack.album && currentTrack.album.images.length" [src]="currentTrack.album.images[currentTrack.album.images.length - 1]?.url" class="album-cover"/>
+                          <div class="track-info">
+                              <span class="track-name playing">{{ currentTrack.name }}</span>
+                              <span class="track-artist">{{ currentTrack.artists[0]?.name }}</span>
+                          </div>
+                      </div>
+                      <div class="track-right">
+                          <span class="equalizer-bars"><span></span><span></span><span></span></span>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="next-up-section">
+                  <h4 class="section-title" *ngIf="spoti.queue.length > 0">A continuación</h4>
+                  <div class="list-container">
+                      <div class="list-row" *ngFor="let track of spoti.queue">
+                          <div class="track-left">
+                              <img *ngIf="track.album?.images?.length" [src]="track.album.images[track.album.images.length - 1]?.url" class="album-cover"/>
+                              <div class="track-info">
+                                  <span class="track-name">{{ track.name }}</span>
+                                  <span class="track-artist">{{ track.artists?.[0]?.name }}</span>
+                              </div>
+                          </div>
+
+                          <div class="paid-icon" *ngIf="track.isPaid" title="Canción pagada por cliente">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="20" fill="currentColor">
+                                <path d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.69 1.64 1.83 1.64 1.22 0 1.6-.51 1.6-1.11 0-.62-.57-1.01-1.63-1.37-2.05-.69-3.27-1.63-3.27-3.52 0-1.96 1.3-3.05 2.78-3.43V5h2.67v1.93c1.38.35 2.58 1.19 2.73 2.9h-1.95c-.15-.75-.6-1.2-1.65-1.2-1.11 0-1.52.51-1.52 1.11 0 .61.64.96 1.82 1.35 1.98.66 3.08 1.69 3.08 3.53 0 2.08-1.45 3.05-2.91 3.47z"/>
+                            </svg>
+                          </div>
+                          </div>
+                      <div class="empty-msg" *ngIf="spoti.queue.length === 0 && !currentTrack">La cola está vacía.</div>
+                  </div>
+              </div>
+
+          </div>
+          <div class="error-msg" *ngIf="currentPlaylistError">{{ currentPlaylistError }}</div>
+      </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="logoutModalOpen">
+  <div class="glass-card modal-content">
+      <h3>¿Cerrar Sesión?</h3>
+      <p>Tendrás que volver a autenticarte para controlar la música.</p>
+      <div class="modal-actions">
+          <button class="btn-cancel" (click)="cancelLogout()">Cancelar</button>
+          <button class="btn-confirm" (click)="confirmLogout()">Sí, cerrar</button>
+      </div>
+  </div>
+</div>
+
+<app-payment-modal
+    [isOpen]="paymentModalOpen"
+    [track]="selectedTrack"
+    [barPriceCentimos]="barPriceCentimos"
+    (close)="closePaymentModal()"
+    (paymentSuccess)="onPaymentSuccess($event)">
+</app-payment-modal>
+
+<div class="modal-overlay" *ngIf="playlistModalOpen">
+  <div class="glass-card modal-content">
+      <h3 style="color: #e74c3c; margin-bottom: 15px;">Advertencia</h3>
+      <p style="font-size: 0.95rem; color: #555; margin-bottom: 25px; line-height: 1.5;">
+        Si cambias la lista de reproducción ahora, <strong>interrumpirás la canción</strong> que está sonando y podrías <strong>alterar el orden</strong> de las canciones pagadas por los clientes.
+        <br><br>
+        ¿Confirmas el cambio a la lista <strong>{{ pendingPlaylist?.name }}</strong>?
+      </p>
+      <div class="modal-actions">
+          <button class="btn-cancel" (click)="cancelSwitchPlaylist()">Cancelar</button>
+          <button class="btn-confirm" (click)="confirmSwitchPlaylist()">Confirmar cambio</button>
+      </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="duplicateSongModalOpen">
+  <div class="glass-card modal-content">
+      <h3 style="color: #f1c40f; margin-bottom: 15px;">Canción Repetida</h3>
+      <p style="font-size: 0.95rem; color: #555; margin-bottom: 25px; line-height: 1.5;">
+        Esta canción <strong>ya ha sido comprada</strong> por otro cliente y está esperando en la cola.
+        <br><br>
+        Por favor, elige otra para que haya variedad o espera a que suene.
+      </p>
+      <div class="modal-actions">
+          <button class="btn-confirm" (click)="closeDuplicateSongModal()">Entendido</button>
+      </div>
+  </div>
+</div>

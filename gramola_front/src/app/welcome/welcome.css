@@ -1,0 +1,136 @@
+/* src/app/welcome/welcome.css */
+
+/* Contenedor principal */
+.landing-container {
+  /* CAMBIO CLAVE: Usamos flex: 1 en lugar de height: 100vh.
+     Esto permite que el componente ocupe todo el espacio disponible entre la cabecera
+     y el pie de página, sin forzar barras de scroll dobles. */
+  flex: 1;
+  width: 100%;
+  
+  /* El fondo colorido ya lo pone el body en styles.css, así que aquí somos transparentes */
+  background: transparent; 
+  
+  /* Centrado perfecto (Vertical y Horizontal) */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  position: relative;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+  overflow: hidden;
+}
+
+/* Capa oscura (Overlay) */
+.overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  /* Oscurece el fondo un 40% para que las letras blancas se lean bien */
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+/* Tarjeta central (Efecto Glassmorphism) */
+.content {
+  position: relative;
+  z-index: 2; /* Por encima del overlay */
+  text-align: center;
+  
+  /* Fondo blanco semitransparente + desenfoque */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  
+  padding: 3rem 4rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Borde sutil */
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37); /* Sombra elegante */
+  
+  max-width: 600px;
+  width: 90%; /* Para móviles */
+  margin: auto; 
+}
+
+/* Etiqueta verde "MÚSICA" */
+.brand-badge {
+  background-color: #1DB954; /* Verde Spotify */
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  display: inline-block;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+h1 {
+  font-size: 4rem;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -2px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-top: 0;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  opacity: 0.8;
+}
+
+/* Botones */
+.buttons-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap; /* Para que se pongan uno debajo de otro en móviles */
+}
+
+.btn {
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  border: none;
+}
+
+/* Botón Sólido (Iniciar Sesión) */
+.btn-primary {
+  background-color: #1DB954;
+  color: white;
+  box-shadow: 0 4px 15px rgba(29, 185, 84, 0.4);
+}
+
+.btn-primary:hover {
+  background-color: #1ed760;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(29, 185, 84, 0.6);
+}
+
+/* Botón Transparente (Registrarse) */
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid white;
+  color: white;
+}
+
+.btn-outline:hover {
+  background-color: white;
+  color: #333;
+  transform: translateY(-2px);
+}
